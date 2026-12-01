@@ -24,10 +24,26 @@ This project is configured for static export (`output: 'export'` in `next.config
    git push -u origin main
    ```
 
-## Step 3: Deploy on Cloudflare Pages (Free)
+## Step 3: Deploy on Cloudflare Workers (Static Assets) or Pages (Free)
+
+### Option A: Cloudflare Workers (Static Assets — uses `wrangler.jsonc`)
+
+1. Sign in to [https://dash.cloudflare.com](https://dash.cloudflare.com) and go to **Workers & Pages** -> **Create application** -> **Import a repository**.
+2. Select your `kaamantienterprises` GitHub repository.
+3. Under **Build configuration**, set:
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+4. Under **Variables and secrets / Build environment variables**, add:
+   - `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` = your Web3Forms key
+   - `NODE_VERSION` = `20`
+5. Click **Save and Deploy**.
+
+*(Ensure the project name in Cloudflare matches `"name": "kaamantienterprises"` in `wrangler.jsonc`.)*
+
+### Option B: Cloudflare Pages
 
 1. Sign in to [https://dash.cloudflare.com](https://dash.cloudflare.com) and go to **Workers & Pages** -> **Create** -> **Pages** -> **Connect to Git**.
-2. Select your `kaamanti-enterprises` GitHub repository.
+2. Select your `kaamantienterprises` GitHub repository.
 3. Configure the build settings:
    - **Framework preset:** `Next.js (Static HTML Export)` (or `None`)
    - **Build command:** `npm run build`

@@ -35,7 +35,7 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="https://linkedin.com/company/kaamanti-enterprises"
+                href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
@@ -115,7 +115,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://linkedin.com/company/kaamanti-enterprises"
+                  href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-start gap-3 text-sm transition-colors hover:text-[#20C5D7]"

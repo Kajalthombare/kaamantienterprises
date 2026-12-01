@@ -93,7 +93,7 @@ export default function ContactPage() {
                     WhatsApp — Quick Enquiry
                   </a>
                   <a
-                    href="https://linkedin.com/company/kaamanti-enterprises"
+                    href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 text-sm text-grey-text hover:text-royal transition-colors"

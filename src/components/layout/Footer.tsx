@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Phone, Linkedin } from 'lucide-react';
+import { Mail, Phone, Linkedin, Instagram } from 'lucide-react';
 
 const quickLinks = [
   { name: 'Home', href: '/' },
@@ -38,11 +38,21 @@ export function Footer() {
                 href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:text-[#20C5D7]"
                 style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffffff' }}
                 aria-label="LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/kaamanti_enterprises/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:text-[#20C5D7]"
+                style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffffff' }}
+                aria-label="Instagram"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -123,6 +133,18 @@ export function Footer() {
                 >
                   <Linkedin className="w-4 h-4 mt-0.5 shrink-0" />
                   <span>LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/kaamanti_enterprises/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-sm transition-colors hover:text-[#20C5D7]"
+                  style={{ color: 'rgba(255,255,255,0.6)' }}
+                >
+                  <Instagram className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span>Instagram</span>
                 </a>
               </li>
             </ul>

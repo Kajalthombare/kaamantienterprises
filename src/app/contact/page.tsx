@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Mail, Phone, MapPin, Clock, MessageCircle, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, MessageCircle, Linkedin, Instagram } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { ContactForm } from '@/components/ui/ContactForm';
 
@@ -100,6 +100,15 @@ export default function ContactPage() {
                   >
                     <Linkedin className="w-4 h-4" />
                     Connect on LinkedIn
+                  </a>
+                  <a
+                    href="https://www.instagram.com/kaamanti_enterprises/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-sm text-grey-text hover:text-royal transition-colors"
+                  >
+                    <Instagram className="w-4 h-4" />
+                    Follow on Instagram
                   </a>
                 </div>
               </div>

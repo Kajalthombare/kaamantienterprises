@@ -23,7 +23,7 @@ export function PortfolioShowcaseSection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {portfolioProjects.map((project) => (
             <TiltCard key={project.slug} className="overflow-hidden flex flex-col">
               {/* Visual Frame */}

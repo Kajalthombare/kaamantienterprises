@@ -79,6 +79,36 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
   },
   {
+    slug: 'haathkalaa',
+    title: 'Haathkalaa (Hathkalaa) — 3D Luxury Gift Atelier',
+    subtitle: 'Interactive 3D E-Commerce Platform for Handcrafted Indian Art & Gifts',
+    category: '3D Web Engineering & E-Commerce',
+    clientType: 'Artisanal Handcrafted Gifts & Luxury Keepsake Brand',
+    status: 'Completed & Live',
+    liveUrl: 'https://hathkalaa2026.vercel.app/',
+    image: '/images/portfolio/haathkalaa-showcase.webp',
+    imageAlt: 'Grand Red Rose Ribbon Bouquet handcrafted by Haathkalaa',
+    overview:
+      'Engineered an editorial 3D e-commerce web application for Haathkalaa — Roots of Nature, Hands of Art — showcasing handmade ribbon rose bouquets, personalised wedding keepsakes, pearl and kundan jewellery, embroidery art, and woolen rangoli.',
+    challenge:
+      'Standard e-commerce templates flatten the emotional craftsmanship of bespoke handmade gifts. Haathkalaa needed an elevated luxury storefront with smooth motion, rich product storytelling, and intuitive customisation flows.',
+    solution:
+      'Built a Next.js and React 19 storefront integrating Three.js / React Three Fiber 3D storytelling, GSAP & Motion transitions, Lenis smooth scrolling, an interactive Gift Builder, a 24-piece curated catalog, and accessible Cart, Wishlist, Quick View, and Search overlays.',
+    technologies: ['Next.js', 'React Three Fiber', 'Three.js', 'GSAP', 'Tailwind CSS', 'Zustand'],
+    keyFeatures: [
+      'Interactive 3D & story-driven hero experience with smooth scroll motion',
+      'Curated 24-piece editorial catalog with Shop by Occasion navigation',
+      'Custom Gift Builder flow alongside Cart, Wishlist, Search & Quick View drawers',
+      'Optimised WebP product imagery pipeline and custom serif/sans typography',
+    ],
+    deliverables: [
+      'Luxury Editorial UI/UX & 3D Web Stage',
+      'Interactive Catalog & Custom Gift Builder',
+      'State-Managed Cart, Wishlist & Search Overlays',
+      'WebP Asset Pipeline & Vercel Production Deployment',
+    ],
+  },
+  {
     slug: 'vithumauli-clinical-lab',
     title: 'VithuMauli Clinical Lab Digital Showcase',
     subtitle: 'Healthcare Diagnostic Services & Branch Discovery Portal',

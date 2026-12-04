@@ -1,101 +1,137 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Package, Receipt, LayoutDashboard, Building2, Globe, FileBarChart, ArrowRight } from 'lucide-react';
+import {
+  Package,
+  Receipt,
+  LayoutDashboard,
+  Building2,
+  Globe,
+  FileBarChart,
+  ArrowRight,
+} from 'lucide-react';
+import { createPageMetadata } from '@/lib/metadata';
 import { PageHero } from '@/components/ui/PageHero';
-import { SectionHeader } from '@/components/ui/SectionHeader';
+import { TiltCard } from '@/components/ui/TiltCard';
 import { CTASection } from '@/components/ui/CTASection';
+import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Solutions',
-  description: 'Explore business solutions by Kaamanti Enterprises — inventory management, billing systems, business dashboards, ERP applications, corporate websites and automated reporting.',
-};
+export const metadata = createPageMetadata({
+  title: 'Business Software & Digital Solutions',
+  description:
+    'Explore business solutions by Kaamanti Enterprises: InvenPro inventory software, billing systems, executive dashboards, custom ERP applications, and corporate websites.',
+  path: '/solutions',
+  keywords: [
+    'Inventory management software for small businesses',
+    'Custom ERP software development',
+    'Business automation solutions in India',
+  ],
+});
 
 const solutions = [
   {
     icon: Package,
-    title: 'Inventory Management System',
-    description: 'Complete stock tracking, purchase management and inventory control with real-time updates, automated low-stock alerts and multi-user access. Designed for retail, wholesale and manufacturing businesses.',
-    features: ['Real-time stock levels', 'Purchase order management', 'Supplier database', 'Automated alerts', 'Role-based access', 'Export reports'],
+    title: 'InvenPro Inventory System',
+    href: '/invenpro',
+    description:
+      'Real-time stock tracking, purchase orders, supplier records, low-stock alerts, and multi-user access for SMEs.',
+    tags: ['Stock Ledger', 'Low-Stock Alerts', 'Multi-User'],
   },
   {
     icon: Receipt,
-    title: 'Billing & Invoice System',
-    description: 'Automated invoicing, payment tracking and financial reporting to streamline your billing operations. Generate professional invoices, track payments and get a clear view of your finances.',
-    features: ['Invoice generation', 'Payment reminders', 'Tax calculations', 'Financial reports', 'Client management', 'Recurring billing'],
+    title: 'Billing & Invoicing Automation',
+    href: '/business-automation',
+    description:
+      'Consistent sequential invoicing, tax calculations, payment status tracking, and automated report generation.',
+    tags: ['Invoicing', 'Receivables', 'Workflows'],
   },
   {
     icon: LayoutDashboard,
-    title: 'Business Management Dashboard',
-    description: 'Centralised dashboard bringing all your business metrics, KPIs and reports into one unified view. Monitor performance, spot trends and make data-driven decisions effortlessly.',
-    features: ['Custom KPI widgets', 'Real-time data', 'Interactive charts', 'Team performance', 'Goal tracking', 'Scheduled reports'],
+    title: 'Executive KPI Dashboards',
+    href: '/dashboard-development',
+    description:
+      'Unified operational and financial visibility combining sales, stock health, and branch summaries in one console.',
+    tags: ['KPI Views', 'Charts', 'Exports'],
   },
   {
     icon: Building2,
     title: 'Custom ERP Applications',
-    description: 'End-to-end enterprise resource planning tailored to your industry and business processes. Integrate operations, finance, HR, inventory and more into a single unified platform.',
-    features: ['Module-based design', 'Process automation', 'Multi-department', 'Role management', 'Audit trails', 'Custom workflows'],
+    href: '/custom-software-development',
+    description:
+      'Tailored end-to-end systems built around your exact production, procurement, dispatch, and approval workflows.',
+    tags: ['Custom Logic', 'Role Control', 'APIs'],
   },
   {
     icon: Globe,
-    title: 'Corporate Websites',
-    description: 'Professional, responsive websites designed to establish credibility, showcase your services and drive business growth. Built with modern technologies for speed and SEO performance.',
-    features: ['Responsive design', 'SEO optimised', 'Fast loading', 'CMS integration', 'Contact forms', 'Analytics ready'],
+    title: 'Corporate & 3D Websites',
+    href: '/website-development',
+    description:
+      'High-speed, SEO-engineered corporate websites and interactive product showcases built to generate B2B enquiries.',
+    tags: ['Next.js', 'Three.js', 'Technical SEO'],
   },
   {
     icon: FileBarChart,
-    title: 'Automated Reporting Systems',
-    description: 'Scheduled reports, data aggregation and visual analytics delivered automatically to stakeholders. Never miss a deadline with automated, accurate reports generated on schedule.',
-    features: ['Scheduled generation', 'Multiple formats', 'Email delivery', 'Data aggregation', 'Visual charts', 'Custom templates'],
+    title: 'Process Digitisation Roadmaps',
+    href: '/digital-transformation',
+    description:
+      'Practical workflow audits and integration planning to move off disconnected spreadsheets cleanly.',
+    tags: ['Process Audit', 'Integrations', 'Advisory'],
   },
 ];
 
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Solutions', path: '/solutions' },
+        ])}
+      />
+
       <PageHero
-        title="Solutions That Drive Results"
-        subtitle="Purpose-built technology solutions designed to solve specific business challenges across industries."
+        badge="Solutions"
+        title="Solutions Engineered for Real Business Workflows"
+        subtitle="Explore how we combine custom software, InvenPro, automation, and web engineering into practical systems."
         breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Solutions' }]}
       />
 
-      <section className="section-padding bg-white">
-        <div className="container-max">
-          <SectionHeader
-            label="What We Build"
-            title="Solutions for Every Business Need"
-            subtitle="Each solution is built from the ground up to address specific operational challenges businesses face every day."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {solutions.map((sol) => (
-              <div key={sol.title} className="card group">
-                <div className="w-14 h-14 rounded-2xl bg-royal/10 flex items-center justify-center mb-5 group-hover:bg-royal transition-colors duration-300">
-                  <sol.icon className="w-7 h-7 text-royal group-hover:text-white transition-colors duration-300" />
+      <section className="section-shell bg-[#050B18]">
+        <div className="container-xl grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {solutions.map((sol) => {
+            const Icon = sol.icon;
+            return (
+              <TiltCard key={sol.title} className="p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <div className="w-12 h-12 rounded-xl bg-[#00D9FF]/10 border border-[#00D9FF]/30 text-[#00D9FF] flex items-center justify-center mb-5">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h2 className="text-xl font-bold text-white mb-3">{sol.title}</h2>
+                  <p className="text-sm text-[#94A3B8] leading-relaxed mb-5">
+                    {sol.description}
+                  </p>
                 </div>
-                <h3 className="text-xl font-bold text-navy mb-3">{sol.title}</h3>
-                <p className="text-sm text-grey-text leading-relaxed mb-5">{sol.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {sol.features.map((f) => (
-                    <span key={f} className="text-xs px-3 py-1 rounded-full bg-grey-bg text-grey-text border border-grey-border">
-                      {f}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Custom Solution CTA */}
-      <section className="section-padding bg-grey-bg">
-        <div className="container-max text-center">
-          <h2 className="section-title">Don&apos;t See What You Need?</h2>
-          <p className="text-grey-text text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-            Every business is unique. If you need a solution that isn&apos;t listed here, we can build it. Share your requirements and we&apos;ll design a custom solution tailored to your specific needs.
-          </p>
-          <Link href="/contact" className="btn-primary">
-            Discuss a Custom Solution <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
+                <div className="space-y-4">
+                  <div className="flex flex-wrap gap-1.5">
+                    {sol.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/10 font-mono text-[11px] text-[#94A3B8]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <Link
+                    href={sol.href}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#00D9FF] hover:gap-2.5 transition-all"
+                  >
+                    Explore Solution
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </TiltCard>
+            );
+          })}
         </div>
       </section>
 

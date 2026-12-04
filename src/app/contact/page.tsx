@@ -1,130 +1,156 @@
-import type { Metadata } from 'next';
-import { Mail, Phone, MapPin, Clock, MessageCircle, Linkedin, Instagram } from 'lucide-react';
+import { Suspense } from 'react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  MessageCircle,
+  Linkedin,
+  Instagram,
+} from 'lucide-react';
+import { createPageMetadata } from '@/lib/metadata';
+import { siteConfig } from '@/config/site';
 import { PageHero } from '@/components/ui/PageHero';
-import { ContactForm } from '@/components/ui/ContactForm';
+import { ContactFormClientWrapper } from '@/components/ui/ContactFormClientWrapper';
+import { JsonLd, breadcrumbSchema, localBusinessSchema } from '@/components/seo/JsonLd';
 
-export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with Kaamanti Enterprises for custom software development, IT solutions and technology consulting. Request a free consultation today.',
-};
-
-const contactInfo = [
-  {
-    icon: Mail,
-    title: 'Email Us',
-    value: 'kaamanti22@gmail.com',
-    href: 'mailto:kaamanti22@gmail.com',
-    description: 'We respond within 24 hours.',
-  },
-  {
-    icon: Phone,
-    title: 'Call Us',
-    value: '+91 81694 15273',
-    href: 'tel:+918169415273',
-    description: 'Monday – Saturday, 10 AM – 7 PM IST',
-  },
-  {
-    icon: MapPin,
-    title: 'Visit Us',
-    value: '[Your Office Address]',
-    href: undefined,
-    description: '[City, State, India]',
-  },
-  {
-    icon: Clock,
-    title: 'Business Hours',
-    value: 'Mon – Sat, 10:00 AM – 7:00 PM',
-    href: undefined,
-    description: 'Indian Standard Time (IST)',
-  },
-];
+export const metadata = createPageMetadata({
+  title: 'Contact Kaamanti Enterprises — Free Consultation & Quote',
+  description:
+    'Contact Kaamanti Enterprises in Panvel / Navi Mumbai for custom software, website development, InvenPro inventory demos, or business automation quotes.',
+  path: '/contact',
+  keywords: [
+    'Contact Kaamanti Enterprises',
+    'Website developer in Panvel',
+    'IT solutions company in Navi Mumbai',
+    'InvenPro demo request',
+  ],
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          localBusinessSchema(),
+          breadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
+      />
+
       <PageHero
-        title="Get In Touch"
-        subtitle="Have a project in mind or want to learn how we can help your business? We'd love to hear from you."
+        badge="Start a Project"
+        title="Let's Discuss Your Business Solution"
+        subtitle="Share your requirements for a website, custom application, InvenPro demo, or workflow automation project. We reply within one business day."
         breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Contact' }]}
       />
 
-      <section className="section-padding bg-white">
-        <div className="container-max">
-          <div className="grid lg:grid-cols-5 gap-10 lg:gap-12">
-            {/* Left — Contact Info */}
-            <div className="lg:col-span-2 space-y-6">
+      <section className="section-shell bg-[#050B18]">
+        <div className="container-xl grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Contact Details */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="glass-panel rounded-2xl p-6 space-y-5">
               <div>
-                <h2 className="text-2xl font-bold text-navy mb-2">Let&apos;s Start a Conversation</h2>
-                <p className="text-grey-text leading-relaxed">
-                  Whether you have a detailed project brief or just an idea, reach out and we&apos;ll help you figure out the next steps.
+                <p className="font-mono text-xs uppercase tracking-wider text-[#00D9FF] mb-1">
+                  Direct Channels
                 </p>
+                <h2 className="text-2xl font-bold text-white">Reach Us Directly</h2>
               </div>
 
               <div className="space-y-4">
-                {contactInfo.map((item) => (
-                  <div key={item.title} className="flex items-start gap-4 p-4 rounded-xl border border-grey-border hover:border-royal/20 hover:shadow-md transition-all duration-300">
-                    <div className="w-10 h-10 rounded-lg bg-royal/10 flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-royal" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-navy">{item.title}</h3>
-                      {item.href ? (
-                        <a href={item.href} className="text-sm text-royal hover:underline">{item.value}</a>
-                      ) : (
-                        <p className="text-sm text-charcoal">{item.value}</p>
-                      )}
-                      <p className="text-xs text-grey-text mt-0.5">{item.description}</p>
-                    </div>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#050B18]/80 border border-white/10 hover:border-[#00D9FF]/40 transition-colors"
+                >
+                  <Mail className="w-5 h-5 text-[#00D9FF] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-xs font-mono uppercase text-[#94A3B8]">Click to Email</p>
+                    <p className="text-sm font-semibold text-white">{siteConfig.email}</p>
                   </div>
-                ))}
-              </div>
+                </a>
 
-              {/* Alternative Contact */}
-              <div className="p-5 rounded-xl bg-grey-bg border border-grey-border">
-                <h3 className="text-sm font-semibold text-navy mb-3">Other Ways to Reach Us</h3>
-                <div className="space-y-3">
-                  <a
-                    href="https://wa.me/918169415273?text=Hello%20Kaamanti%20Enterprises"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-grey-text hover:text-green-600 transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    WhatsApp — Quick Enquiry
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-grey-text hover:text-royal transition-colors"
-                  >
-                    <Linkedin className="w-4 h-4" />
-                    Connect on LinkedIn
-                  </a>
-                  <a
-                    href="https://www.instagram.com/kaamanti_enterprises/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-grey-text hover:text-royal transition-colors"
-                  >
-                    <Instagram className="w-4 h-4" />
-                    Follow on Instagram
-                  </a>
+                <a
+                  href={siteConfig.phoneHref}
+                  className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#050B18]/80 border border-white/10 hover:border-[#00D9FF]/40 transition-colors"
+                >
+                  <Phone className="w-5 h-5 text-[#00D9FF] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-xs font-mono uppercase text-[#94A3B8]">Click to Call</p>
+                    <p className="text-sm font-semibold text-white">{siteConfig.phoneDisplay}</p>
+                  </div>
+                </a>
+
+                <a
+                  href={`https://wa.me/${siteConfig.whatsappNumber}?text=Hello%20Kaamanti%20Enterprises%2C%20I%20would%20like%20to%20request%20a%20consultation.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#050B18]/80 border border-white/10 hover:border-[#25D366]/50 transition-colors"
+                >
+                  <MessageCircle className="w-5 h-5 text-[#25D366] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-xs font-mono uppercase text-[#94A3B8]">WhatsApp Enquiry</p>
+                    <p className="text-sm font-semibold text-white">Chat on WhatsApp</p>
+                  </div>
+                </a>
+
+                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#050B18]/80 border border-white/10">
+                  <MapPin className="w-5 h-5 text-[#00D9FF] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-xs font-mono uppercase text-[#94A3B8]">Service Location</p>
+                    <p className="text-sm font-semibold text-white">
+                      {siteConfig.location.city}, {siteConfig.location.region}, {siteConfig.location.state} – {siteConfig.location.postalCode}
+                    </p>
+                    <p className="text-xs text-[#94A3B8] mt-0.5">
+                      Serving Panvel, Navi Mumbai, Mumbai &amp; businesses across India
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-[#050B18]/80 border border-white/10">
+                  <Clock className="w-5 h-5 text-[#00D9FF] mt-0.5 shrink-0" />
+                  <div>
+                    <p className="text-xs font-mono uppercase text-[#94A3B8]">Business Hours</p>
+                    <p className="text-sm font-semibold text-white">{siteConfig.businessHours}</p>
+                  </div>
                 </div>
               </div>
 
-              <p className="text-xs text-grey-text italic">
-                Google Maps integration will be added once the office address is confirmed.
-              </p>
-            </div>
-
-            {/* Right — Contact Form */}
-            <div className="lg:col-span-3">
-              <div className="card">
-                <h3 className="text-xl font-bold text-navy mb-6">Send Us a Message</h3>
-                <ContactForm />
+              <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+                <a
+                  href={siteConfig.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white hover:border-[#00D9FF]/40 transition-colors"
+                >
+                  <Linkedin className="w-4 h-4 text-[#00D9FF]" />
+                  LinkedIn
+                </a>
+                <a
+                  href={siteConfig.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white hover:border-[#00D9FF]/40 transition-colors"
+                >
+                  <Instagram className="w-4 h-4 text-[#00D9FF]" />
+                  Instagram
+                </a>
               </div>
             </div>
+          </div>
+
+          {/* Quote & Consultation Form */}
+          <div className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 lg:p-10">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#00D9FF] mb-2">
+              Request a Quote / Demo
+            </p>
+            <h2 className="text-2xl font-bold text-white mb-6">
+              Tell Us About Your Project
+            </h2>
+            <Suspense fallback={<div className="text-sm text-[#94A3B8]">Loading form...</div>}>
+              <ContactFormClientWrapper />
+            </Suspense>
           </div>
         </div>
       </section>

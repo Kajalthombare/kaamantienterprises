@@ -1,0 +1,80 @@
+import {
+  Code2,
+  Layers,
+  Workflow,
+  Wrench,
+  Database,
+  Shield,
+  Package,
+  TrendingUp,
+  Users,
+  FileText,
+  AlertTriangle,
+  BarChart3,
+  Receipt,
+  CreditCard,
+  FileOutput,
+  Clock,
+  Globe,
+  Smartphone,
+  Search,
+  Zap,
+  Palette,
+  PieChart,
+  Activity,
+  Eye,
+  Bell,
+  Compass,
+  GitBranch,
+  Puzzle,
+  LineChart,
+  RefreshCw,
+  CheckCircle,
+  type LucideIcon,
+} from 'lucide-react';
+import type { ServiceDefinition } from '@/data/services';
+
+const iconMap: Record<ServiceDefinition['capabilities'][number]['iconName'], LucideIcon> = {
+  Code2,
+  Layers,
+  Workflow,
+  Wrench,
+  Database,
+  Shield,
+  Package,
+  TrendingUp,
+  Users,
+  FileText,
+  AlertTriangle,
+  BarChart3,
+  Receipt,
+  CreditCard,
+  FileOutput,
+  Clock,
+  Globe,
+  Smartphone,
+  Search,
+  Zap,
+  Palette,
+  PieChart,
+  Activity,
+  Eye,
+  Bell,
+  Compass,
+  GitBranch,
+  Puzzle,
+  LineChart,
+  RefreshCw,
+  CheckCircle,
+};
+
+export function ServiceIcon({
+  name,
+  className = 'w-6 h-6',
+}: {
+  name: ServiceDefinition['capabilities'][number]['iconName'];
+  className?: string;
+}) {
+  const Icon = iconMap[name] || Code2;
+  return <Icon className={className} />;
+}

@@ -1,74 +1,69 @@
 import Link from 'next/link';
-import { Mail, Phone, Linkedin, Instagram } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Instagram } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import { servicesList } from '@/data/services';
 
-const quickLinks = [
+const companyLinks = [
   { name: 'Home', href: '/' },
   { name: 'About Us', href: '/about' },
-  { name: 'Services', href: '/services' },
-  { name: 'Solutions', href: '/solutions' },
-  { name: 'Portfolio', href: '/portfolio' },
-  { name: 'Contact', href: '/contact' },
-];
-
-const serviceLinks = [
-  { name: 'Custom Software', href: '/services/custom-software-development' },
-  { name: 'Inventory Management', href: '/services/inventory-management' },
-  { name: 'Billing & Automation', href: '/services/billing-automation' },
-  { name: 'Web Development', href: '/services/website-development' },
-  { name: 'Dashboard Solutions', href: '/services/dashboard-data-solutions' },
-  { name: 'Digital Consulting', href: '/services/digital-transformation' },
+  { name: 'InvenPro Platform', href: '/invenpro' },
+  { name: 'Portfolio & Case Studies', href: '/portfolio' },
+  { name: 'Insights & Guides', href: '/insights' },
+  { name: 'Contact Us', href: '/contact' },
 ];
 
 export function Footer() {
   return (
-    <footer style={{ backgroundColor: '#101D35' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
-          {/* Company Info */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-1 mb-4">
-              <span className="text-xl font-bold" style={{ color: '#ffffff' }}>Kaamanti</span>
-              <span className="text-xl font-bold" style={{ color: '#20C5D7' }}>Enterprises</span>
-            </div>
-            <p className="text-sm leading-relaxed mb-6" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              Turning Business Challenges Into Digital Solutions.
+    <footer className="bg-[#050B18] border-t border-white/10 text-white">
+      <div className="container-xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand */}
+          <div className="lg:col-span-4 space-y-5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded-lg bg-[#0B1628] border border-[#00D9FF]/35 flex items-center justify-center">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#00D9FF]" />
+              </span>
+              <span className="text-xl font-bold tracking-tight">
+                <span className="text-white">Kaamanti</span>{' '}
+                <span className="text-[#00D9FF]">Enterprises</span>
+              </span>
+            </Link>
+            <p className="text-sm text-[#94A3B8] leading-relaxed max-w-sm">
+              IT solutions, custom software development, InvenPro inventory software, and business automation partner serving Panvel, Navi Mumbai, Mumbai, and businesses across India.
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
+                href={siteConfig.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:text-[#20C5D7]"
-                style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffffff' }}
-                aria-label="LinkedIn"
+                aria-label="Kaamanti Enterprises on LinkedIn"
+                className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#94A3B8] hover:text-[#00D9FF] hover:border-[#00D9FF]/40 transition-colors"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="https://www.instagram.com/kaamanti_enterprises/"
+                href={siteConfig.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:text-[#20C5D7]"
-                style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffffff' }}
-                aria-label="Instagram"
+                aria-label="Kaamanti Enterprises on Instagram"
+                className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#94A3B8] hover:text-[#00D9FF] hover:border-[#00D9FF]/40 transition-colors"
               >
                 <Instagram className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-5" style={{ color: '#ffffff' }}>
-              Quick Links
-            </h4>
+          {/* Company Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-[#00D9FF] mb-5">
+              Navigation
+            </h3>
             <ul className="space-y-3">
-              {quickLinks.map((link) => (
+              {companyLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm transition-colors hover:text-[#20C5D7]"
-                    style={{ color: 'rgba(255,255,255,0.6)' }}
+                    className="text-sm text-[#94A3B8] hover:text-white transition-colors"
                   >
                     {link.name}
                   </Link>
@@ -78,93 +73,79 @@ export function Footer() {
           </div>
 
           {/* Services */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-5" style={{ color: '#ffffff' }}>
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-[#00D9FF] mb-5">
               Services
-            </h4>
+            </h3>
             <ul className="space-y-3">
-              {serviceLinks.map((link) => (
-                <li key={link.href}>
+              {servicesList.map((service) => (
+                <li key={service.slug}>
                   <Link
-                    href={link.href}
-                    className="text-sm transition-colors hover:text-[#20C5D7]"
-                    style={{ color: 'rgba(255,255,255,0.6)' }}
+                    href={`/${service.slug}`}
+                    className="text-sm text-[#94A3B8] hover:text-white transition-colors"
                   >
-                    {link.name}
+                    {service.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-5" style={{ color: '#ffffff' }}>
-              Contact Us
-            </h4>
+          {/* Direct Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-[#00D9FF] mb-5">
+              Get in Touch
+            </h3>
             <ul className="space-y-4">
               <li>
                 <a
-                  href="mailto:kaamanti22@gmail.com"
-                  className="flex items-start gap-3 text-sm transition-colors hover:text-[#20C5D7]"
-                  style={{ color: 'rgba(255,255,255,0.6)' }}
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-start gap-3 text-sm text-[#94A3B8] hover:text-[#00D9FF] transition-colors"
                 >
-                  <Mail className="w-4 h-4 mt-0.5 shrink-0" />
-                  <span>kaamanti22@gmail.com</span>
+                  <Mail className="w-4 h-4 mt-0.5 shrink-0 text-[#00D9FF]" />
+                  <span>{siteConfig.email}</span>
                 </a>
               </li>
               <li>
                 <a
-                  href="tel:+918169415273"
-                  className="flex items-start gap-3 text-sm transition-colors hover:text-[#20C5D7]"
-                  style={{ color: 'rgba(255,255,255,0.6)' }}
+                  href={siteConfig.phoneHref}
+                  className="flex items-start gap-3 text-sm text-[#94A3B8] hover:text-[#00D9FF] transition-colors"
                 >
-                  <Phone className="w-4 h-4 mt-0.5 shrink-0" />
-                  <span>+91 81694 15273</span>
+                  <Phone className="w-4 h-4 mt-0.5 shrink-0 text-[#00D9FF]" />
+                  <span>{siteConfig.phoneDisplay}</span>
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/kaamanti-enterprises-65b412452/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-sm transition-colors hover:text-[#20C5D7]"
-                  style={{ color: 'rgba(255,255,255,0.6)' }}
-                >
-                  <Linkedin className="w-4 h-4 mt-0.5 shrink-0" />
-                  <span>LinkedIn</span>
-                </a>
+              <li className="flex items-start gap-3 text-sm text-[#94A3B8]">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-[#00D9FF]" />
+                <span>
+                  {siteConfig.location.city}, {siteConfig.location.region}, {siteConfig.location.state} – {siteConfig.location.postalCode}
+                </span>
               </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/kaamanti_enterprises/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 text-sm transition-colors hover:text-[#20C5D7]"
-                  style={{ color: 'rgba(255,255,255,0.6)' }}
-                >
-                  <Instagram className="w-4 h-4 mt-0.5 shrink-0" />
-                  <span>Instagram</span>
-                </a>
+              <li className="text-xs text-[#94A3B8]/80 pl-7">
+                {siteConfig.businessHours}
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-12 pt-8 pb-12 sm:pb-4 lg:pb-0 sm:pr-16" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-            <p className="text-xs" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              © {new Date().getFullYear()} Kaamanti Enterprises. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6">
-              <Link href="/contact" className="text-xs transition-colors hover:text-[#20C5D7]" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                Privacy Policy
-              </Link>
-              <Link href="/contact" className="text-xs transition-colors hover:text-[#20C5D7]" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                Terms of Service
-              </Link>
-            </div>
+        {/* Bottom Legal Bar */}
+        <div className="mt-14 pt-8 pb-12 sm:pb-4 lg:pb-0 sm:pr-16 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-[#94A3B8]">
+            © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/privacy-policy"
+              className="text-xs text-[#94A3B8] hover:text-[#00D9FF] transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="text-xs text-[#94A3B8] hover:text-[#00D9FF] transition-colors"
+            >
+              Terms of Service
+            </Link>
           </div>
         </div>
       </div>

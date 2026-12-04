@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --color-void: #050B18;
   --color-surface: #0B1628;
   --color-surface-elevated: #101E36;

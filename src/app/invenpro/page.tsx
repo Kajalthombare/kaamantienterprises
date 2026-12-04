@@ -65,7 +65,7 @@ const moduleCards = [
     icon: Workflow,
     title: 'Business Automation',
     description:
-      'Automate stock deductions upon billing, standardize numbering, and reduce manual data entry.',
+      'Automate stock deductions upon billing, standardise numbering, and reduce manual data entry.',
   },
 ];
 

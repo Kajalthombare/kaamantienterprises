@@ -96,7 +96,7 @@ export function Header() {
             <span className="w-8 h-8 rounded-lg bg-[#0B1628] border border-[#00D9FF]/35 flex items-center justify-center shadow-inner">
               <span className="w-2.5 h-2.5 rounded-full bg-[#00D9FF] shadow-[0_0_10px_#00D9FF]" />
             </span>
-            <span className="flex items-baseline gap-1 text-lg sm:text-xl font-bold tracking-tight">
+            <span className="font-display flex items-baseline gap-1 text-lg sm:text-xl font-bold tracking-tight">
               <span className="text-white">Kaamanti</span>
               <span className="text-[#00D9FF]">Enterprises</span>
             </span>

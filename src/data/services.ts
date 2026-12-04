@@ -85,7 +85,7 @@ export const servicesList: ServiceDefinition[] = [
     benefits: [
       'Engineered for fast load times and high mobile usability',
       'Built-in technical SEO, schema markup, and clean URL structure',
-      'Conversion-focused inquiry flows with WhatsApp and form validation',
+      'Conversion-focused enquiry flows with WhatsApp and form validation',
       'Custom visual architecture tailored to your industry — never generic templates',
     ],
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Cloudflare Edge'],

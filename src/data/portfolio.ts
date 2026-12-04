@@ -93,17 +93,17 @@ export const portfolioProjects: PortfolioProject[] = [
     challenge:
       'Standard e-commerce templates flatten the emotional craftsmanship of bespoke handmade gifts. Haathkalaa needed an elevated luxury storefront with smooth motion, rich product storytelling, and intuitive customisation flows.',
     solution:
-      'Built a Next.js and React 19 storefront integrating Three.js / React Three Fiber 3D storytelling, GSAP & Motion transitions, Lenis smooth scrolling, an interactive Gift Builder, a 24-piece curated catalog, and accessible Cart, Wishlist, Quick View, and Search overlays.',
+      'Built a Next.js and React 19 storefront integrating Three.js / React Three Fiber 3D storytelling, GSAP & Motion transitions, Lenis smooth scrolling, an interactive Gift Builder, a 24-piece curated catalogue, and accessible Cart, Wishlist, Quick View, and Search overlays.',
     technologies: ['Next.js', 'React Three Fiber', 'Three.js', 'GSAP', 'Tailwind CSS', 'Zustand'],
     keyFeatures: [
       'Interactive 3D & story-driven hero experience with smooth scroll motion',
-      'Curated 24-piece editorial catalog with Shop by Occasion navigation',
+      'Curated 24-piece editorial catalogue with Shop by Occasion navigation',
       'Custom Gift Builder flow alongside Cart, Wishlist, Search & Quick View drawers',
       'Optimised WebP product imagery pipeline and custom serif/sans typography',
     ],
     deliverables: [
       'Luxury Editorial UI/UX & 3D Web Stage',
-      'Interactive Catalog & Custom Gift Builder',
+      'Interactive Catalogue & Custom Gift Builder',
       'State-Managed Cart, Wishlist & Search Overlays',
       'WebP Asset Pipeline & Vercel Production Deployment',
     ],

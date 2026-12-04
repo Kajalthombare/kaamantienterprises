@@ -23,7 +23,7 @@ export function Footer() {
               <span className="w-8 h-8 rounded-lg bg-[#0B1628] border border-[#00D9FF]/35 flex items-center justify-center">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#00D9FF]" />
               </span>
-              <span className="text-xl font-bold tracking-tight">
+              <span className="font-display text-xl font-bold tracking-tight">
                 <span className="text-white">Kaamanti</span>{' '}
                 <span className="text-[#00D9FF]">Enterprises</span>
               </span>

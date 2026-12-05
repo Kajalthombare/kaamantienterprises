@@ -9,7 +9,7 @@ export const siteConfig = {
     'https://kaamantienterprises.in'
   ).replace(/\/+$/, ''),
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
-  email: 'kaamanti22@gmail.com',
+  email: 'contact@kaamantienterprises.in',
   phoneDisplay: '+91 81694 15273',
   phoneHref: 'tel:+918169415273',
   whatsappNumber: '918169415273',

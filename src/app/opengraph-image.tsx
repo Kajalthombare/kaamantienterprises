@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Panvel • Navi Mumbai • Mumbai • India</span>
-          <span style={{ color: '#00D9FF', fontWeight: 600 }}>kaamanti22@gmail.com</span>
+          <span style={{ color: '#00D9FF', fontWeight: 600 }}>contact@kaamantienterprises.in</span>
         </div>
       </div>
     ),

@@ -6,7 +6,7 @@ export const siteConfig = {
     'Kaamanti Enterprises is an IT solutions and custom software development company serving Navi Mumbai, Panvel, Mumbai, and businesses across India with intelligent websites, custom software, InvenPro inventory management, and business automation.',
   url: (
     process.env.NEXT_PUBLIC_SITE_URL ||
-    'https://kaamantienterprises.kaamanti.workers.dev'
+    'https://www.kaamantienterprises.in'
   ).replace(/\/+$/, ''),
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false',
   email: 'kaamanti22@gmail.com',

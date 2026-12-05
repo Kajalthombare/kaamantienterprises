@@ -13,7 +13,7 @@ Under **Workers & Pages → `kaamantienterprises` → Settings → Build → Var
 
 | Variable | Purpose | Value / Example |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL, sitemap, OG & JSON-LD base URL | `https://kaamantienterprises.kaamanti.workers.dev` (update when custom domain is active) |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL, sitemap, OG & JSON-LD base URL | `https://www.kaamantienterprises.in` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Set `"false"` on staging/preview builds | `true` (production) / `false` (staging) |
 | `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Enquiry delivery key for `kaamanti22@gmail.com` | `450c23f9-a694-4a79-80c7-9bd9cceca2ee` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Optional Google Analytics 4 ID | `G-XXXXXXXXXX` |
